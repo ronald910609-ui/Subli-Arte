@@ -1,0 +1,6 @@
+{
+  "name": "SublimArte - Sistema POS & Control de Inventario",
+  "description": "Sistema de Punto de Venta (POS), control de inventario de sublimación y personalización desde cero, ventas multidivisa USD/VES, compras, clientes, créditos y cierre de caja.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

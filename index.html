@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Safe setter shim for browser extensions attempting to assign to window.fetch
+      (function() {
+        try {
+          var _origFetch = window.fetch;
+          var _currFetch = _origFetch;
+          Object.defineProperty(window, 'fetch', {
+            get: function() { return _currFetch; },
+            set: function(fn) { _currFetch = fn; },
+            configurable: true,
+            enumerable: true
+          });
+        } catch (e) {
+          // Ignore if property is non-configurable
+        }
+      })();
+    </script>
+    <title>Subli Arte - Sistema POS & Control de Inventario</title>
+    <link rel="icon" type="image/jpeg" href="/assets/aistudio/logo_79a98a1f.jpeg" />
+    <link rel="apple-touch-icon" href="/assets/aistudio/logo_79a98a1f.jpeg" />
+    <meta name="description" content="Sistema de Punto de Venta (POS), control de inventario de sublimación y personalización desde cero, ventas multidivisa USD/VES, compras, clientes, créditos y cierre de caja." />
+    <meta property="og:title" content="Subli Arte - Sistema POS & Control de Inventario" />
+    <meta property="og:description" content="Sistema de Punto de Venta (POS), control de inventario de sublimación y personalización desde cero, ventas multidivisa USD/VES, compras, clientes, créditos y cierre de caja." />
+    <meta property="og:image" content="/assets/aistudio/logo_79a98a1f.jpeg" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      .font-mono {
+        font-family: 'JetBrains Mono', monospace;
+      }
+      @media print {
+        body * {
+          visibility: hidden !important;
+        }
+        #printable-ticket, #printable-ticket * {
+          visibility: visible !important;
+        }
+        #printable-ticket {
+          position: fixed !important;
+          left: 0 !important;
+          top: 0 !important;
+          width: 80mm !important;
+          margin: 0 auto !important;
+          padding: 8px !important;
+          background: white !important;
+          color: black !important;
+          z-index: 999999 !important;
+          font-family: 'JetBrains Mono', monospace !important;
+          font-size: 11px !important;
+        }
+        .no-print {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-slate-950 text-slate-100 antialiased min-h-screen selection:bg-purple-500 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
